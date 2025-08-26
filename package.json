@@ -1,0 +1,105 @@
+{
+  "name": "hostelconnect-pwa",
+  "version": "1.0.0",
+  "description": "Complete HostelConnect PWA - Student accommodation booking platform with owner dashboard",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . --live",
+    "build": "echo 'No build process needed for vanilla PWA'",
+    "test": "npx lighthouse http://localhost:3000 --view",
+    "audit": "npx lighthouse http://localhost:3000 --only-categories=pwa --view",
+    "deploy:netlify": "netlify deploy --prod",
+    "deploy:vercel": "vercel --prod",
+    "validate:manifest": "npx pwa-manifest-validator manifest.json",
+    "validate:sw": "npx workbox-cli --version",
+    "generate:icons": "echo 'Use PWA Builder or Favicon Generator to create icons'",
+    "analyze": "npx bundlesize",
+    "performance": "npx lighthouse-ci autorun"
+  },
+  "keywords": [
+    "pwa",
+    "progressive-web-app",
+    "property-rental",
+    "student-accommodation",
+    "real-estate",
+    "mobile-first",
+    "offline-first",
+    "responsive",
+    "vanilla-javascript"
+  ],
+  "author": "HostelConnect Team",
+  "license": "MIT",
+  "homepage": "https://hostelconnect.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hostelconnect/pwa"
+  },
+  "bugs": {
+    "url": "https://github.com/hostelconnect/pwa/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ],
+  "pwa": {
+    "name": "HostelConnect",
+    "short_name": "HostelConnect",
+    "theme_color": "#FF5722",
+    "background_color": "#FFFFFF",
+    "display": "standalone",
+    "scope": "/",
+    "start_url": "/"
+  },
+  "devDependencies": {
+    "lighthouse": "^10.0.0",
+    "lighthouse-ci": "^0.12.0",
+    "serve": "^14.0.0",
+    "workbox-cli": "^6.5.0"
+  },
+  "dependencies": {},
+  "bundlesize": [
+    {
+      "path": "./styles.css",
+      "maxSize": "50kb",
+      "compression": "gzip"
+    },
+    {
+      "path": "./script.js",
+      "maxSize": "100kb",
+      "compression": "gzip"
+    }
+  ],
+  "lighthouse-ci": {
+    "ci": {
+      "collect": {
+        "startServerCommand": "npm start",
+        "url": [
+          "http://localhost:3000"
+        ]
+      },
+      "assert": {
+        "preset": "lighthouse:recommended",
+        "assertions": {
+          "categories:pwa": [
+            "error",
+            {
+              "minScore": 0.9
+            }
+          ],
+          "categories:performance": [
+            "warn",
+            {
+              "minScore": 0.8
+            }
+          ]
+        }
+      }
+    }
+  }
+}

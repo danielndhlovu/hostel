@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelConnect - Find Your Perfect Student Accommodation</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#FF5722">
+    <meta name="description" content="Find and book verified student hostels and accommodations">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <!-- Simple Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Simple Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-home"></i>
+                        <span>HostelConnect</span>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search hostels by name or location...">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <a href="login.html" class="btn-link">Login</a>
+                        <a href="demo.html" class="btn-link">Demo</a>
+                        <a href="owner-dashboard.html" class="btn-link">Owner Dashboard</a>
+                        <button class="btn-primary" id="becomeHostBtn">List Your Hostel</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="container">
+                    <h1>Find Your Perfect Student Accommodation</h1>
+                    <p>Discover verified hostels near your campus with transparent pricing and secure booking</p>
+                    
+                    <!-- Search Filters -->
+                    <div class="filters">
+                        <select id="locationFilter">
+                            <option value="">All Locations</option>
+                            <option value="campus">Near Campus (< 2km)</option>
+                            <option value="city">City Center</option>
+                            <option value="suburbs">Suburbs</option>
+                        </select>
+                        
+                        <select id="priceFilter">
+                            <option value="">Any Budget</option>
+                            <option value="0-500">Under $500</option>
+                            <option value="500-800">$500 - $800</option>
+                            <option value="800-1200">$800 - $1200</option>
+                            <option value="1200+">$1200+</option>
+                        </select>
+                        
+                        <select id="roomTypeFilter">
+                            <option value="">Any Room Type</option>
+                            <option value="private">Private Room</option>
+                            <option value="shared">Shared Room</option>
+                            <option value="studio">Studio</option>
+                        </select>
+                        
+                        <button class="btn-secondary" id="mapToggle">
+                            <i class="fas fa-map"></i>
+                            Show Map
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <div class="container">
+                    <div class="results-layout">
+                        <!-- Hostels List -->
+                        <div class="hostels-list" id="hostelsList">
+                            <div class="results-header">
+                                <h2>Available Hostels</h2>
+                                <span class="results-count" id="resultsCount">24 hostels found</span>
+                            </div>
+                            
+                            <div class="hostels-grid" id="hostelsGrid">
+                                <!-- Hostel cards will be generated by JavaScript -->
+                            </div>
+                            
+                            <div class="load-more">
+                                <button class="btn-secondary" id="loadMoreBtn">Load More</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Map -->
+                        <div class="map-container" id="mapContainer">
+                            <div id="map"></div>
+                            <button class="map-close" id="mapClose">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Hostel Detail Modal -->
+        <div class="modal" id="hostelModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Hostel Details</h3>
+                    <button class="modal-close" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Content loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Modal -->
+        <div class="modal" id="bookingModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Book Your Space</h3>
+                    <button class="modal-close" id="closeBookingModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="booking-steps" id="bookingSteps">
+                        <!-- Booking flow steps -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Campus Connect Modal (Community Forum) -->
+        <div class="modal" id="forumModal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3>Campus Connect - Student Forum</h3>
+                    <button class="modal-close" id="closeForumModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="forum-content" id="forumContent">
+                        <!-- Create Post Section -->
+                        <div class="create-post-section">
+                            <textarea class="create-post-input" placeholder="Have a question? Share it with the community..." id="createPostInput"></textarea>
+                            <div class="create-post-options">
+                                <div class="post-tags">
+                                    <span class="tag-option" data-tag="#Security">#Security</span>
+                                    <span class="tag-option" data-tag="#LookingForRoommate">#LookingForRoommate</span>
+                                    <span class="tag-option" data-tag="#LandlordReview">#LandlordReview</span>
+                                    <span class="tag-option" data-tag="#BudgetTips">#BudgetTips</span>
+                                </div>
+                                <div class="post-controls">
+                                    <label class="anonymous-toggle">
+                                        <input type="checkbox" id="postAnonymously">
+                                        <span>Post anonymously</span>
+                                    </label>
+                                    <button class="post-btn" id="submitPost">Post</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="forum-categories">
+                            <button class="category-btn active" data-category="all">All Posts</button>
+                            <button class="category-btn" data-category="housing">Housing Questions</button>
+                            <button class="category-btn" data-category="reviews">Hostel Reviews</button>
+                            <button class="category-btn" data-category="roommates">Looking for Roommates</button>
+                        </div>
+                        
+                        <div class="forum-posts" id="forumPosts">
+                            <!-- Forum posts loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simple Toast Notification -->
+        <div class="toast" id="toast">
+            <span class="toast-message" id="toastMessage"></span>
+            <button class="toast-close" id="toastClose">×</button>
+        </div>
+
+        <!-- Install Prompt -->
+        <div class="install-banner" id="installBanner">
+            <div class="install-content">
+                <i class="fas fa-mobile-alt"></i>
+                <div>
+                    <h4>Install HostelConnect</h4>
+                    <p>Get quick access to hostel search</p>
+                </div>
+                <button class="btn-primary" id="installBtn">Install</button>
+                <button class="btn-link" id="dismissInstall">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

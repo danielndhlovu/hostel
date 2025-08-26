@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelConnect - Owner Dashboard</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#FF5722">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="owner-styles.css">
+</head>
+<body class="owner-portal">
+    <div id="ownerApp">
+        <!-- Owner Navigation -->
+        <header class="owner-header">
+            <div class="container">
+                <div class="owner-nav">
+                    <div class="owner-logo">
+                        <i class="fas fa-building"></i>
+                        <span>HostelConnect</span>
+                        <span class="owner-badge">Owner Portal</span>
+                    </div>
+                    
+                    <nav class="owner-menu">
+                        <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="#listings" class="nav-link" data-section="listings">
+                            <i class="fas fa-list"></i>
+                            <span>My Listings</span>
+                        </a>
+                        <a href="#bookings" class="nav-link" data-section="bookings">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Bookings</span>
+                        </a>
+                        <a href="#payouts" class="nav-link" data-section="payouts">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Payouts</span>
+                        </a>
+                        <a href="#intelligence" class="nav-link" data-section="intelligence">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Intelligence Center</span>
+                        </a>
+                    </nav>
+                    
+                    <div class="owner-actions">
+                        <button class="btn-secondary" id="addPropertyBtn">
+                            <i class="fas fa-plus"></i>
+                            <span>Add Property</span>
+                        </button>
+                        <div class="owner-profile">
+                            <img src="https://ui-avatars.com/api/?name=Mrs+Banda&background=FF5722&color=fff" alt="Profile">
+                            <span>Mrs. Banda</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="owner-main">
+            
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="owner-section active">
+                <div class="container">
+                    <div class="section-header">
+                        <h1>Dashboard</h1>
+                        <p>Manage your properties and track your business performance</p>
+                    </div>
+
+                    <!-- Action Required Section -->
+                    <div class="action-required">
+                        <h2>
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Action Required (2)
+                        </h2>
+                        <div class="action-cards">
+                            <div class="action-card urgent">
+                                <div class="action-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>New Booking Request</h3>
+                                    <p>Thokozani P. has booked a room at Sunshine Hostel. Awaiting check-in on Sept 1.</p>
+                                    <div class="action-buttons">
+                                        <button class="btn-primary">View Booking</button>
+                                        <button class="btn-secondary">Contact Student</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="action-card">
+                                <div class="action-icon">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>Release Deposit</h3>
+                                    <p>James M.'s tenancy at Hillside Lodge has ended. Please inspect the room and release the damage deposit.</p>
+                                    <div class="action-buttons">
+                                        <button class="btn-primary">Release Deposit</button>
+                                        <button class="btn-secondary">Schedule Inspection</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Metrics -->
+                    <div class="key-metrics">
+                        <h2>Key Metrics</h2>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3>Occupancy Rate</h3>
+                                    <div class="metric-value">95%</div>
+                                    <div class="metric-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+5% from last month</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3>Monthly Earnings</h3>
+                                    <div class="metric-value">$1,250</div>
+                                    <div class="metric-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+12% from last month</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3>Pending Payouts</h3>
+                                    <div class="metric-value">$80</div>
+                                    <div class="metric-change">
+                                        <span>Processing in 2 days</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <h3>New Inquiries</h3>
+                                    <div class="metric-value">12</div>
+                                    <div class="metric-change">
+                                        <span>This week</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Properties Overview -->
+                    <div class="properties-overview">
+                        <h2>My Properties</h2>
+                        <div class="properties-grid">
+                            <div class="property-summary-card">
+                                <div class="property-image">
+                                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=300&h=200&fit=crop" alt="Sunshine Hostel">
+                                    <div class="property-status live">Live</div>
+                                </div>
+                                <div class="property-summary-content">
+                                    <h3>Sunshine Hostel</h3>
+                                    <div class="property-stats">
+                                        <div class="stat">
+                                            <span class="label">Occupancy:</span>
+                                            <span class="value">19/20 Spaces Filled</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="label">Monthly Revenue:</span>
+                                            <span class="value">$950</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="label">Rating:</span>
+                                            <span class="value">
+                                                <i class="fas fa-star"></i> 4.8 (125 reviews)
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="recent-activity">
+                                        <h4>Recent Activity</h4>
+                                        <ul>
+                                            <li>1 new booking today</li>
+                                            <li>3 new reviews this week</li>
+                                            <li>2 inquiry messages</li>
+                                        </ul>
+                                    </div>
+                                    <div class="property-actions">
+                                        <button class="btn-primary">Edit Listing</button>
+                                        <button class="btn-secondary">View Bookings</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="property-summary-card">
+                                <div class="property-image">
+                                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=300&h=200&fit=crop" alt="Hillside Lodge">
+                                    <div class="property-status live">Live</div>
+                                </div>
+                                <div class="property-summary-content">
+                                    <h3>Hillside Lodge</h3>
+                                    <div class="property-stats">
+                                        <div class="stat">
+                                            <span class="label">Occupancy:</span>
+                                            <span class="value">8/12 Spaces Filled</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="label">Monthly Revenue:</span>
+                                            <span class="value">$640</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="label">Rating:</span>
+                                            <span class="value">
+                                                <i class="fas fa-star"></i> 4.3 (89 reviews)
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="recent-activity">
+                                        <h4>Recent Activity</h4>
+                                        <ul>
+                                            <li>1 student moved out</li>
+                                            <li>Damage deposit to release</li>
+                                            <li>5 inquiry messages</li>
+                                        </ul>
+                                    </div>
+                                    <div class="property-actions">
+                                        <button class="btn-primary">Edit Listing</button>
+                                        <button class="btn-secondary">View Bookings</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Intelligence Center Section -->
+            <section id="intelligence-section" class="owner-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h1>Landlord Intelligence Center</h1>
+                        <p>Data-driven insights to optimize your properties and maximize revenue</p>
+                    </div>
+
+                    <!-- Market Demand Insights -->
+                    <div class="intelligence-section">
+                        <h2>Market Demand Trends</h2>
+                        <div class="insight-card">
+                            <div class="chart-container">
+                                <canvas id="demandChart" width="400" height="200"></canvas>
+                            </div>
+                            <div class="insight-content">
+                                <div class="insight-highlight">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <div>
+                                        <h3>Key Insight</h3>
+                                        <p>Demand is 50% higher than the 90-day average. Consider adjusting your pricing for the remaining spaces to maximize revenue.</p>
+                                    </div>
+                                </div>
+                                <div class="demand-stats">
+                                    <div class="demand-stat">
+                                        <span class="label">Current Searches/Day:</span>
+                                        <span class="value">127</span>
+                                    </div>
+                                    <div class="demand-stat">
+                                        <span class="label">Peak Season:</span>
+                                        <span class="value">August - September</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Analysis -->
+                    <div class="intelligence-section">
+                        <h2>Pricing Analysis</h2>
+                        <div class="pricing-analysis">
+                            <div class="pricing-chart">
+                                <h3>Private Room Pricing (Your Area)</h3>
+                                <div class="price-comparison">
+                                    <div class="price-bar">
+                                        <div class="price-category">
+                                            <span>Your Price</span>
+                                            <span class="price">$750</span>
+                                        </div>
+                                        <div class="bar">
+                                            <div class="bar-fill your-price" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="price-bar">
+                                        <div class="price-category">
+                                            <span>Market Average</span>
+                                            <span class="price">$800</span>
+                                        </div>
+                                        <div class="bar">
+                                            <div class="bar-fill market-avg" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="price-bar">
+                                        <div class="price-category">
+                                            <span>Market High</span>
+                                            <span class="price">$1200</span>
+                                        </div>
+                                        <div class="bar">
+                                            <div class="bar-fill market-high" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="price-bar">
+                                        <div class="price-category">
+                                            <span>Market Low</span>
+                                            <span class="price">$450</span>
+                                        </div>
+                                        <div class="bar">
+                                            <div class="bar-fill market-low" style="width: 50%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pricing-insight">
+                                <div class="insight-highlight">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <div>
+                                        <h3>Pricing Recommendation</h3>
+                                        <p>Your price of $750 is competitive and slightly below the market average of $800. You have room to increase your price by 5-10% without losing competitiveness.</p>
+                                    </div>
+                                </div>
+                                <button class="btn-primary">Optimize Pricing</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Searched Amenities -->
+                    <div class="intelligence-section">
+                        <h2>Most Requested Amenities</h2>
+                        <div class="amenities-analysis">
+                            <div class="amenities-ranking">
+                                <div class="amenity-rank">
+                                    <div class="rank-number">1</div>
+                                    <div class="amenity-info">
+                                        <h3>Backup Power (Generator/Solar)</h3>
+                                        <div class="search-percentage">
+                                            <div class="percentage-bar">
+                                                <div class="percentage-fill" style="width: 89%"></div>
+                                            </div>
+                                            <span>89% of searches</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="amenity-rank">
+                                    <div class="rank-number">2</div>
+                                    <div class="amenity-info">
+                                        <h3>High-Speed Wi-Fi</h3>
+                                        <div class="search-percentage">
+                                            <div class="percentage-bar">
+                                                <div class="percentage-fill" style="width: 76%"></div>
+                                            </div>
+                                            <span>76% of searches</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="amenity-rank">
+                                    <div class="rank-number">3</div>
+                                    <div class="amenity-info">
+                                        <h3>Kitchen Facilities</h3>
+                                        <div class="search-percentage">
+                                            <div class="percentage-bar">
+                                                <div class="percentage-fill" style="width: 68%"></div>
+                                            </div>
+                                            <span>68% of searches</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="amenity-rank">
+                                    <div class="rank-number">4</div>
+                                    <div class="amenity-info">
+                                        <h3>24/7 Security</h3>
+                                        <div class="search-percentage">
+                                            <div class="percentage-bar">
+                                                <div class="percentage-fill" style="width: 61%"></div>
+                                            </div>
+                                            <span>61% of searches</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="amenities-insight">
+                                <div class="insight-highlight">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <div>
+                                        <h3>Optimization Tip</h3>
+                                        <p>Students are overwhelmingly searching for hostels with backup power. Highlighting this in your listing title and description could increase your views by up to 30%.</p>
+                                    </div>
+                                </div>
+                                <div class="amenity-actions">
+                                    <button class="btn-primary">Update Listing</button>
+                                    <button class="btn-secondary">See Full Report</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review Analysis -->
+                    <div class="intelligence-section">
+                        <h2>AI-Powered Review Analysis</h2>
+                        <div class="review-analysis">
+                            <div class="sentiment-overview">
+                                <h3>Overall Sentiment</h3>
+                                <div class="sentiment-score">
+                                    <div class="score-circle positive">
+                                        <span class="score">4.6</span>
+                                        <span class="label">out of 5</span>
+                                    </div>
+                                    <div class="sentiment-breakdown">
+                                        <div class="sentiment-item positive">
+                                            <i class="fas fa-smile"></i>
+                                            <span>78% Positive</span>
+                                        </div>
+                                        <div class="sentiment-item neutral">
+                                            <i class="fas fa-meh"></i>
+                                            <span>18% Neutral</span>
+                                        </div>
+                                        <div class="sentiment-item negative">
+                                            <i class="fas fa-frown"></i>
+                                            <span>4% Negative</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="review-themes">
+                                <div class="positive-themes">
+                                    <h3>Most Praised Aspects</h3>
+                                    <div class="theme-cloud">
+                                        <span class="theme large">Clean Rooms</span>
+                                        <span class="theme medium">Friendly Owner</span>
+                                        <span class="theme medium">Safe Environment</span>
+                                        <span class="theme small">Fast Wi-Fi</span>
+                                        <span class="theme small">Good Location</span>
+                                        <span class="theme large">Great Value</span>
+                                        <span class="theme small">Quiet</span>
+                                        <span class="theme medium">Reliable Power</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="improvement-areas">
+                                    <h3>Areas for Improvement</h3>
+                                    <ul>
+                                        <li>
+                                            <i class="fas fa-tint"></i>
+                                            <div>
+                                                <strong>Water Pressure</strong>
+                                                <p>Some students mentioned occasional water pressure issues in the evening.</p>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-utensils"></i>
+                                            <div>
+                                                <strong>Kitchen Equipment</strong>
+                                                <p>A few reviews mentioned needing more cooking utensils and plates.</p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <button class="btn-primary">Create Action Plan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other sections (Listings, Bookings, Payouts) -->
+            <section id="listings-section" class="owner-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h1>My Listings</h1>
+                        <p>Manage your property listings and performance</p>
+                    </div>
+                    <div class="coming-soon">
+                        <i class="fas fa-tools"></i>
+                        <h2>Property Management Coming Soon</h2>
+                        <p>Full property listing management, editing tools, and performance analytics will be available here.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="bookings-section" class="owner-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h1>Bookings</h1>
+                        <p>View and manage all your property bookings</p>
+                    </div>
+                    <div class="coming-soon">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h2>Booking Management Coming Soon</h2>
+                        <p>Comprehensive booking management, check-in/out tracking, and student communication tools.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="payouts-section" class="owner-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h1>Payouts</h1>
+                        <p>Track your earnings and payment history</p>
+                    </div>
+                    <div class="coming-soon">
+                        <i class="fas fa-money-check-alt"></i>
+                        <h2>Payout Management Coming Soon</h2>
+                        <p>Detailed earnings reports, payout schedules, and financial analytics dashboard.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Modals and overlays -->
+        <div class="modal" id="addPropertyModal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3>Add New Property</h3>
+                    <button class="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Property listing wizard coming soon...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simple notification system -->
+        <div class="toast" id="ownerToast">
+            <span class="toast-message" id="ownerToastMessage"></span>
+            <button class="toast-close">×</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="owner-dashboard.js"></script>
+</body>
+</html>
